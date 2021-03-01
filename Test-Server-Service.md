@@ -17,7 +17,7 @@ Follow these steps to create a systemd service for the test server.
     > `$ sudo cp /home/webappuser/evan/repos/testServer/testServer.service /etc/systemd/system/`
 4. Change the service file permission
     > `$ sudo chmod 644 /etc/systemd/system/testServer.service`
-
+5. Create .env file at `/home/webappuser/evan/repos/testServer`
 # Service commands
 * Start
   > `$ sudo systemctl start testServer`
