@@ -36,6 +36,7 @@ Follow these steps to create a systemd service for the test server.
 # Service log
 * Check the log
   > `$ sudo journalctl -u testServer.service`
+  > `$ sudo journalctl -f -u testServer.service`
 
 # Troubleshoot
 * If the test server service doesn't start after installation, make sure the location of the python3 is right in `/home/webappuser/evan/repos/testServer/testServer.service`. Follow step 3 and 4 in Installation. daemon-reload may be need as well.
