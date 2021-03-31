@@ -11,7 +11,7 @@ Follow these steps to create a systemd service for the test server.
     > `$ sudo ln -s /home/webappuser/evan/repos/testServer/main.py /usr/local/bin/testServer`
 2. Make the server executable
     > `$ sudo chmod +x /home/webappuser/evan/repos/testServer/main.py`
-3. Copy the service unit (.service) file to the following locations. The file describes how to manage testServer for systemd. [More on Unit Files](https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files)
+3. Copy the service unit (.service) file to the following locations. The file describes how systemd manages testServer as a service. [More on Unit Files](https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files)
     > `$ sudo cp /home/webappuser/evan/repos/testServer/testServer.service /lib/systemd/system/`
 
     > `$ sudo cp /home/webappuser/evan/repos/testServer/testServer.service /etc/systemd/system/`
