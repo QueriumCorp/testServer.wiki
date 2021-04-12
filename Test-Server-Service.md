@@ -11,17 +11,21 @@ Follow these steps to create a systemd service for the test server.
     > `$ sudo ln -s /home/webappuser/evan/repos/testServer/main.py /usr/local/bin/testServer`
 2. Make the server executable
     > `$ sudo chmod +x /home/webappuser/evan/repos/testServer/main.py`
-3. Copy the service unit (.service) file to the following locations. The file describes how systemd manages testServer as a service. [More on Unit Files](https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files)
+3. Get git ignore the file mode (chmod)
+    > `$ git config core.fileMode false`
+4. Copy the service unit (.service) file to the following locations. The file describes how systemd manages testServer as a service. [More on Unit Files](https://www.digitalocean.com/community/tutorials/understanding-systemd-units-and-unit-files)
     > `$ sudo cp /home/webappuser/evan/repos/testServer/testServer.service /lib/systemd/system/`
 
     > `$ sudo cp /home/webappuser/evan/repos/testServer/testServer.service /etc/systemd/system/`
-4. Change the service file permission
+5. Change the service file permission
     > `$ sudo chmod 644 /etc/systemd/system/testServer.service`
-5. Create .env file at `/home/webappuser/evan/repos/testServer`. An example can be found on swProd00. If you get stuck, ask Evan! 
-6. Update .env for 
+6. Create .env file at `/home/webappuser/evan/repos/testServer`. An example can be found on swProd00. If you get stuck, ask Evan! 
+7. Update .env for 
     > * the absolute paths of the files 
     > * the serverHost value
     > * the mmaVersion value
+8. Install the necessary modules
+    > `$ sudo python3 -m pip install -r requirements.txt` 
 
 # Service commands
 * Start
