@@ -18,7 +18,10 @@ Follow these steps to create a systemd service for the test server.
 4. Change the service file permission
     > `$ sudo chmod 644 /etc/systemd/system/testServer.service`
 5. Create .env file at `/home/webappuser/evan/repos/testServer`. An example can be found on swProd00. If you get stuck, ask Evan! 
-6. Update .env for the absolute paths of the files and the serverHost value
+6. Update .env for 
+    > * the absolute paths of the files 
+    > * the serverHost value
+    > * the mmaVersion value
 
 # Service commands
 * Start
