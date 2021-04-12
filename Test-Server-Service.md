@@ -24,7 +24,9 @@ Follow these steps to create a systemd service for the test server.
     > * the absolute paths of the files 
     > * the serverHost value
     > * the mmaVersion value
-8. Install the necessary modules if they are missing on the host server
+8. [Optional] If python3-pip isn't installed on the server
+    > `sudo apt install python3-pip`
+9. Install the necessary modules if they are missing on the host server
     > `$ sudo python3 -m pip install -r requirements.txt` 
 
 # Service commands
