@@ -41,6 +41,9 @@ Follow these steps to create a systemd service for the test server.
 * Make sure the service starts after system reboot
   > `$ sudo systemctl enable testServer`
 
+# Auto-Start on Boot 
+* Enable the server on boot
+  > `$ sudo systemctl enable testServer`
 
 # Service log
 * Check the log
