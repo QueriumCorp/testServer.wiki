@@ -1,3 +1,24 @@
+# Stalled?
+When a test gets queued, it is added into the testSchedule table in the udb database. testScheduler finds all the paths associated with the test and adds them into the testPath table with pending status. testServer on ai00 and ai03 runs these paths. testMonitor oversees the progress of any running tests and updates the status on the testSchedule table. Once all of the paths in a test finish running, testMonitor changes its status to complete. Then testReport sends the result in an email to the author of the test. From time to time testServers on ai00 and ai03 go down and stop running any test paths. Follow the steps to resolve this issue.
+1. Verify if testServer is stalled. A good indicator is that a test is in "testing" status in the testSchedule table and all of its paths are in "pending" status in the testPath table.
+```
+getContDb["testSchedule", {"name"}, {"stableQuestions04April2021"}, {"id", "status"}]
+getContDb["testPath", {"schedule_id"}, {theIdFromThePreviousStep}, {"id", "status"}]
+```
+2. Do Step 2-4 on both ai00 and ai03
+```
+ssh ai00
+```
+3. Check the status of testServer. The password of webappuser can be found in the Access spreadsheet
+```
+sudo systemctl status testServer
+```
+4. If the service is dead, restart it. Restart it even the status may indicate that it is still alive.
+```
+sudo systemctl restart testServer
+```
+
+
 # Compatibility of mmaVersion
 We have two available test servers. One is on ai00, running Mathematica 11.2. The other on is on ai03, running 12.2. When you schedule a test, you can [configure mmaVersion](https://github.com/QueriumCorp/testScheduler/wiki/Settings). A server with the right mma version will run the test. 
 
