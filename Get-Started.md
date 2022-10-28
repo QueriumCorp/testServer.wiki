@@ -1,4 +1,4 @@
-This instruction helps you to set up a local-dev environment for jsonToCacheQueue. 
+This instruction helps you to set up a local-dev environment for testServer. 
 
 # Minimum requirements
 - Python: 3.6.9
@@ -16,10 +16,10 @@ If you don't have python 3.6.9 on your Mac, install pyenv. It allows you to run 
 # Set up the repository
 1. Go to a directory for the project
    > `$ cd /somePath`
-1. Clone the jsonToCacheQueue repository from GitHub
-   > `$ git clone git@github.com:QueriumCorp/jsonToCacheQueue.git`
+1. Clone the testServer repository from GitHub
+   > `$ git clone git@github.com:QueriumCorp/testServer.git`
 1. Change to the repo
-   > `$ cd jsonToCacheQueue`
+   > `$ cd testServer`
 1. Create a python vesion file
    > `$ pyenv local 3.6.9`
 1. Create a virtual environment for the project. More information on why we need it: [Virtual Environments and Packages](https://docs.python.org/3/tutorial/venv.html)
@@ -28,25 +28,7 @@ If you don't have python 3.6.9 on your Mac, install pyenv. It allows you to run 
    > `$ source venv/bin/activate`
 1. Install the required modules for the project
    > `$ pip install -r requirements.txt`
-1. Create .env file 
-   > ```
-   > # Database credentials. Please ask Kent or Evan about it
-   > DB_HOST = "xxx.xxx.xxx.xxx"
-   > DB_USER = "xxxxx"
-   > DB_PASS = "xxxxx"
-   > DB_NAME = "xxxxx"
-   > # Timed-out response.json files are written in DIR_CACHE_QUEUE on an AI server by StepWise. jsonToCacheQueue monitors this directory for any new caching tasks
-   > DIR_CACHE_QUEUE = "/tmp/cacheQueue"
-   > # Default table values
-   > CACHE_SETTINGS = "/Users/evan/Documents/work/querium/coding/python/jsonToCacheQueue/settings/dev.json"
-   > # Define the host name. The value depends on which ai server is the host
-   > # NOTE: values can be dev, ai01, ai02, ai03, or ai04
-   > HOST_NAME = "dev"
-   > # The CommonCore path
-   > COMMONCORE_PATH = "/Users/evan/Documents/work/querium/coding/mma/CommonCore"
-   > # Run the program every SLEEP_TIME seconds
-   > SLEEP_TIME = 60
-   > ```
+1. Create .env file. Please ask Evan about it
 1. ..... CODING .....
 1. Run the program
    > `$ python main.py`
