@@ -49,3 +49,44 @@ Mathematica got updated to a newer version on an ai server.
 
 # All licenses are in use/No Tasks
 If you see bunch of "All licenses are in use/No Tasks" messages on a test server's log, it just means no test paths for the server in the testPath table
+
+# Connection blocked error to UDB
+
+If an AI server makes 100 failed connections to the mysql server (where the UDB exists), then the server refuses all connections from the AI server. The mysql is configured to allow 100 COUNT_HANDSHAKE_ERRORS. 
+
+You will notice the following symptom on AI servers:
+```
+Host 'xxx.xxx.xxx.xxx' is blocked because of many connection errors; unblock with 'mysqladmin flush-hosts'
+```
+
+This error can fixed by flushing hosts
+
+1. Login as a root user to the mysql server
+2. Run the following query
+```
+   FLUSH HOSTS;
+```
+
+## Increase max connection error
+
+If the error keeps happening in frequent bases, fix the underlying cause. Meanwhile, consider increasing the max connection error. Add the following to your MySQL configuration file (my.cnf or my.ini):
+```
+[mysqld]
+max_connect_errors = 1000
+```
+Restart the mysql server
+```
+sudo systemctl restart mysql
+```
+
+## How to debug
+To see all handshake errors on the mysql server, login as a root user
+
+See the max connection error limit
+```
+SHOW VARIABLES LIKE 'max_connect_errors';
+```
+To see the error from a specific IP:
+```
+SELECT IP, COUNT_HANDSHAKE_ERRORS FROM performance_schema.host_cache WHERE IP = 'xxx.xxx.xx.65';
+```
